@@ -1,3 +1,12 @@
+
+# Qdrant 自带可视化页面，通常可以通过 http://localhost:6333/dashboard 打开控制台页面，查看当前有哪些 collection、点数据是否写入成功
+
+"""
+docker run -p 6333:6333 -p 6334:6334 \
+    -v "$(pwd)/qdrant_storage:/qdrant/storage:z" \
+    qdrant/qdrant
+"""
+
 import asyncio
 
 from qdrant_client import AsyncQdrantClient, models
