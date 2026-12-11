@@ -1,0 +1,22 @@
+[project]
+name = "ai-labs"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Leon Yang", email = "2443992009@qq.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "flagembedding>=1.4.2",
+    "qdrant-client>=1.20.0",
+    "socksio>=1.0.0",
+    "torch>=2.15.0",
+]
+
+[project.scripts]
+ai-labs = "ai_labs:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
