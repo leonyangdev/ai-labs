@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="FastAPI Dev" type="UvRunConfigurationType" factoryName="UvRunConfigurationType">
+  <configuration default="false" name="02_sqlalchemy_async" type="UvRunConfigurationType" factoryName="UvRunConfigurationType">
     <option name="args">
       <list>
         <option value="fastapi_demo.02_sqlalchemy_async.main:app" />

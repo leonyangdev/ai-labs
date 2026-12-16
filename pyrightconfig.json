@@ -9,8 +9,13 @@
   "venv": ".venv",
 
   // 只分析业务代码，跳过模型目录/虚拟环境，避免扫描过慢
-  "include": ["01_python_base", "src", "main.py"],
+  "include": ["01_python_base", "src", "main.py", "fastapi_demo"],
   "exclude": [".venv", "bge-m3-local", "bge-reranker-v2-m3", "**/__pycache__", "**/.mypy_cache"],
+
+  // 03 企业级示例使用 `app.` 绝对导入，需要把该子目录加入解析路径
+  "executionEnvironments": [
+    { "root": "fastapi_demo/03_enterprise_api", "extraPaths": ["fastapi_demo/03_enterprise_api"] }
+  ],
 
   // 规则开关直接写在顶层（不是 diagnosticSeverityOverrides，那是 VS Code 设置里的写法）
   // 本项目在讲 Union / Optional 的历史写法，不想被"已弃用"提示淹没
