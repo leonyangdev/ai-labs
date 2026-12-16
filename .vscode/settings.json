@@ -1,0 +1,8 @@
+{
+  // 使用项目自带的 uv 虚拟环境
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+
+  // 类型检查级别：basic 及以上才会报参数类型不匹配等错误
+  // 取值：off | basic | standard | strict | recommended | all
+  "basedpyright.analysis.typeCheckingMode": "basic"
+}

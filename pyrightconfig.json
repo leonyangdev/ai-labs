@@ -1,0 +1,20 @@
+{
+  // BasedPyright 项目配置：https://docs.basedpyright.com/
+  // IDE 中由 detachhead.basedpyright 插件读取，命令行 `basedpyright` 也读这一份
+  "typeCheckingMode": "basic",
+  "pythonVersion": "3.12",
+
+  // 使用项目自带的 uv 虚拟环境，保证第三方库类型能解析到
+  "venvPath": ".",
+  "venv": ".venv",
+
+  // 只分析业务代码，跳过模型目录/虚拟环境，避免扫描过慢
+  "include": ["01_python_base", "src", "main.py"],
+  "exclude": [".venv", "bge-m3-local", "bge-reranker-v2-m3", "**/__pycache__", "**/.mypy_cache"],
+
+  // 规则开关直接写在顶层（不是 diagnosticSeverityOverrides，那是 VS Code 设置里的写法）
+  // 本项目在讲 Union / Optional 的历史写法，不想被"已弃用"提示淹没
+  "reportDeprecated": "none",
+  // 教学文件里大量 print(...) 只为展示结果，不关心返回值是否被使用
+  "reportUnusedCallResult": "none"
+}
