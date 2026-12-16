@@ -8,12 +8,15 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "aiomysql[rsa]>=0.3.2",
     "apscheduler>=3.11.3",
     "elasticsearch>=8,<9",
+    "fastapi[standard]>=0.168.1",
     "flagembedding>=1.4.2",
     "qdrant-client>=1.20.0",
     "schedule>=1.2.2",
     "socksio>=1.0.0",
+    "sqlalchemy[asyncio]>=2.1.10",
     "torch>=2.15.0",
 ]
 
