@@ -69,7 +69,7 @@ def demo_schedule():
         n += 1
         print(f"  第 {n} 次执行: {time.strftime('%H:%M:%S')}")
 
-    schedule.every(1).seconds.do(job)
+    schedule.every(1).seconds.do(job) # 注册:每 1 秒执行一次 job
 
     while n < 3:
         schedule.run_pending()

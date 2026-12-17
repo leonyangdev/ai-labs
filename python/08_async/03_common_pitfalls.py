@@ -39,7 +39,7 @@ async def blocking_vs_async():
     # ---- ✅ 已有阻塞函数改不动时：丢到线程池 ----
     # asyncio.to_thread 会把 time.sleep 交给线程执行，事件循环不被卡住
     start = time.perf_counter()
-    await asyncio.gather(*(asyncio.to_thread(time.sleep, 0.2) for _ in range(3)))
+    await asyncio.gather(*(asyncio.to_thread(time.sleep, 2) for _ in range(3)))
     print(f"  ✅ to_thread 包装:      {time.perf_counter() - start:.2f}s（并发）")
 
 
