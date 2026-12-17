@@ -56,6 +56,18 @@ asyncio.run(forgotten())
 # 等这个操作好了再回来继续。这就是异步能并发的根本原因。
 print("\n=== 3. await 的切换过程 ===")
 
+# 这里可以保证的是：A 第二轮开始一定是在 A 第一轮结束之后，可以把 A 任务看作是循环了两次，这样看上去更加直观
+
+"""
+print(f"  [A] 第 1 轮开始")
+await asyncio.sleep(0.05)  # 这里让出控制权，别的任务可以插进来
+print(f"  [A] 第 1 轮结束")
+
+print(f"  [A] 第 2 轮开始")
+await asyncio.sleep(0.05)  # 这里让出控制权，别的任务可以插进来
+print(f"  [A] 第 2 轮结束")
+"""
+
 
 async def worker(name: str, rounds: int):
     for i in range(rounds):
