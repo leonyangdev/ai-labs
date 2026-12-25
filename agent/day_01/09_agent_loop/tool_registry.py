@@ -1,3 +1,4 @@
+import json
 import time
 from dataclasses import dataclass
 from typing import Callable
@@ -54,7 +55,14 @@ class ToolRegistry:
             for tool in self.tools.values()
         ]
 
-    def execute(self, name: str, arguments: str):
+    # 这里的 * 表示后面的 cache 必须使用关键字参数传递
+    def execute(
+            self,
+            name: str,
+            arguments: str,
+            *,
+            cache: dict | None = None
+    ):
 
         # 1. 工具名称校验
         if name not in self.tools:
@@ -83,6 +91,20 @@ class ToolRegistry:
                 )
             }
 
+        # 构建缓存 Key, 元组
+        call_key = (
+            name,
+            json.dumps(
+                args.model_dump(),
+                sort_keys=True,
+            )
+        )
+
+        if cache is not None and call_key in cache:
+            print(f"命中工具缓存：{call_key}")
+
+            return cache[call_key]
+
         # 3. 执行工具
         try:
             result = self.execute_with_retry(
@@ -99,10 +121,15 @@ class ToolRegistry:
                     "message": result["error"]
                 }
 
-            return {
+            output = {
                 "success": True,
                 "data": result
             }
+
+            if cache is not None:
+                cache[call_key] = output
+
+            return output
 
         except (TimeoutError, ConnectionError):
             return {

@@ -35,6 +35,8 @@ def list_models():
 
 
 def get_stock(sku: str):
+
+    print("get_stock 工具调用")
     stocks = {
         "P10": 200,
         "P20": 120,
